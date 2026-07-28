@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TechMart - Your Premium Shopping Destination</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary: #6366f1;
+        --secondary: #8b5cf6;
+        --dark: #1e293b;
+        --light: #f8fafc;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: var(--light);
+      }
+
+      .navbar {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        padding: 1rem 0;
+      }
+
+      .navbar-brand {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: white !important;
+      }
+
+      .nav-link {
+        color: rgba(255, 255, 255, 0.9) !important;
+        margin: 0 0.5rem;
+        transition: all 0.3s;
+      }
+
+      .nav-link:hover {
+        color: white !important;
+        transform: translateY(-2px);
+      }
+
+      .badge-cart {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: #ef4444;
+        border-radius: 50%;
+        padding: 2px 6px;
+        font-size: 0.7rem;
+      }
+
+      .hero {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        padding: 4rem 0;
+        margin-bottom: 2rem;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+        font-weight: bold;
+        margin-bottom: 1rem;
+      }
+
+      .product-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s;
+        margin-bottom: 2rem;
+        height: 100%;
+      }
+
+      .product-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .product-img {
+        width: 100%;
+        height: 250px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .product-img.color-1 {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+      .product-img.color-2 {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      }
+      .product-img.color-3 {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      }
+      .product-img.color-4 {
+        background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+      }
+      .product-img.color-5 {
+        background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+      }
+      .product-img.color-6 {
+        background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+      }
+      .product-img.color-7 {
+        background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+      }
+      .product-img.color-8 {
+        background: linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%);
+      }
+      .product-img.color-9 {
+        background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+      }
+      .product-img.color-10 {
+        background: linear-gradient(135deg, #ff6e7f 0%, #bfe9ff 100%);
+      }
+      .product-img.color-11 {
+        background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+      }
+      .product-img.color-12 {
+        background: linear-gradient(135deg, #f77062 0%, #fe5196 100%);
+      }
+
+      .product-body {
+        padding: 1.5rem;
+      }
+
+      .product-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: var(--dark);
+      }
+
+      .product-price {
+        font-size: 1.5rem;
+        color: var(--primary);
+        font-weight: bold;
+        margin-bottom: 1rem;
+      }
+
+      .old-price {
+        text-decoration: line-through;
+        color: #94a3b8;
+        font-size: 1rem;
+        margin-left: 0.5rem;
+      }
+
+      .product-rating {
+        color: #fbbf24;
+        margin-bottom: 1rem;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border: none;
+        padding: 0.6rem 1.5rem;
+        border-radius: 8px;
+        transition: all 0.3s;
+      }
+
+      .btn-primary:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+      }
+
+      .btn-wishlist {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: white;
+        border: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        cursor: pointer;
+        transition: all 0.3s;
+        z-index: 10;
+      }
+
+      .btn-wishlist:hover {
+        background: #fee2e2;
+        color: #ef4444;
+      }
+
+      .btn-wishlist.active {
+        background: #ef4444;
+        color: white;
+      }
+
+      .auth-container {
+        max-width: 450px;
+        margin: 3rem auto;
+        background: white;
+        padding: 2.5rem;
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .auth-container h2 {
+        text-align: center;
+        margin-bottom: 2rem;
+        color: var(--primary);
+      }
+
+      .cart-item {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 10px;
+        margin-bottom: 1rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .cart-summary {
+        background: white;
+        padding: 2rem;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 100px;
+      }
+
+      .quick-view-img {
+        width: 100%;
+        height: 400px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .quick-view-img.color-1 {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+      .quick-view-img.color-2 {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      }
+      .quick-view-img.color-3 {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      }
+      .quick-view-img.color-4 {
+        background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+      }
+      .quick-view-img.color-5 {
+        background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+      }
+      .quick-view-img.color-6 {
+        background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+      }
+      .quick-view-img.color-7 {
+        background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+      }
+      .quick-view-img.color-8 {
+        background: linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%);
+      }
+      .quick-view-img.color-9 {
+        background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+      }
+      .quick-view-img.color-10 {
+        background: linear-gradient(135deg, #ff6e7f 0%, #bfe9ff 100%);
+      }
+      .quick-view-img.color-11 {
+        background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+      }
+      .quick-view-img.color-12 {
+        background: linear-gradient(135deg, #f77062 0%, #fe5196 100%);
+      }
+
+      .compare-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--dark);
+        color: white;
+        padding: 1rem;
+        transform: translateY(100%);
+        transition: all 0.3s;
+        z-index: 1000;
+      }
+
+      .compare-bar.active {
+        transform: translateY(0);
+      }
+
+      .filter-section {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        margin-bottom: 2rem;
+        position: sticky;
+        top: 100px;
+      }
+
+      .loading {
+        display: none;
+        text-align: center;
+        padding: 2rem;
+      }
+
+      .spinner {
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid var(--primary);
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .toast-notification {
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        background: white;
+        padding: 1rem 1.5rem;
+        border-radius: 10px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        z-index: 9999;
+        animation: slideIn 0.3s ease-out;
+      }
+
+      @keyframes slideIn {
+        from {
+          transform: translateX(400px);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+
+      .search-container {
+        position: relative;
+        max-width: 500px;
+        margin: 0 auto;
+      }
+
+      .search-results {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        max-height: 400px;
+        overflow-y: auto;
+        display: none;
+        z-index: 1000;
+        margin-top: 0.5rem;
+      }
+
+      .search-result-item {
+        padding: 1rem;
+        border-bottom: 1px solid #e2e8f0;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      .search-result-item:hover {
+        background: #f8fafc;
+      }
+
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 2rem;
+        }
+        .product-img {
+          height: 200px;
+        }
+      }
+
+      .hidden {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <a class="navbar-brand" href="#" onclick="showPage('home')">
+          <i class="fas fa-shopping-bag"></i> TechMart
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item">
+              <a class="nav-link" href="#" onclick="showPage('home')">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#" onclick="showPage('products')"
+                >Products</a
+              >
+            </li>
+            <li class="nav-item position-relative">
+              <a class="nav-link" href="#" onclick="showPage('wishlist')">
+                <i class="fas fa-heart"></i> Wishlist
+                <span class="badge badge-cart bg-danger" id="wishlistCount"
+                  >0</span
+                >
+              </a>
+            </li>
+            <li class="nav-item position-relative">
+              <a class="nav-link" href="#" onclick="showPage('cart')">
+                <i class="fas fa-shopping-cart"></i> Cart
+                <span class="badge badge-cart" id="cartCount">0</span>
+              </a>
+            </li>
+            <li class="nav-item" id="authNav">
+              <a class="nav-link" href="#" onclick="showPage('login')">
+                <i class="fas fa-user"></i> Login
+              </a>
+            </li>
+            <li class="nav-item hidden" id="userNav">
+              <a
+                class="nav-link"
+                href="#"
+                onclick="event.preventDefault(); logout();"
+              >
+                <i class="fas fa-sign-out-alt"></i> Logout (<span
+                  id="userName"
+                ></span
+                >)
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div id="homePage" class="page">
+      <div class="hero">
+        <div class="container text-center">
+          <h1>Welcome to TechMart</h1>
+          <p class="lead">
+            Your one-stop destination for premium electronics and gadgets
+          </p>
+          <button
+            class="btn btn-light btn-lg mt-3"
+            onclick="showPage('products')"
+          >
+            Shop Now
+          </button>
+        </div>
+      </div>
+      <div class="container">
+        <h2 class="text-center mb-4">Featured Products</h2>
+        <div class="row" id="featuredProducts"></div>
+      </div>
+    </div>
+
+    <div id="loginPage" class="page hidden">
+      <div class="auth-container">
+        <h2><i class="fas fa-sign-in-alt"></i> Login</h2>
+        <form onsubmit="handleLogin(event)">
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" id="loginEmail" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input
+              type="password"
+              class="form-control"
+              id="loginPassword"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Login</button>
+        </form>
+        <p class="text-center mt-3">
+          Don't have an account?
+          <a href="#" onclick="showPage('register')">Register</a>
+        </p>
+      </div>
+    </div>
+
+    <div id="registerPage" class="page hidden">
+      <div class="auth-container">
+        <h2><i class="fas fa-user-plus"></i> Register</h2>
+        <form onsubmit="handleRegister(event)">
+          <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-control" id="regName" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" id="regEmail" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input
+              type="password"
+              class="form-control"
+              id="regPassword"
+              required
+              minlength="6"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Confirm Password</label>
+            <input
+              type="password"
+              class="form-control"
+              id="regConfirmPassword"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Register</button>
+        </form>
+        <p class="text-center mt-3">
+          Already have an account?
+          <a href="#" onclick="showPage('login')">Login</a>
+        </p>
+      </div>
+    </div>
+
+    <div id="productsPage" class="page hidden">
+      <div id="productsMainView">
+        <div class="container mt-4">
+          <div class="search-container mb-4">
+            <input
+              type="text"
+              class="form-control form-control-lg"
+              id="searchInput"
+              placeholder="Search products..."
+              onkeyup="searchProducts()"
+            />
+            <div class="search-results" id="searchResults"></div>
+          </div>
+          <div class="row">
+            <div class="col-lg-3">
+              <div class="filter-section">
+                <h5>Filters</h5>
+                <hr />
+                <div class="mb-3">
+                  <label class="form-label">Category</label>
+                  <select
+                    class="form-select"
+                    id="categoryFilter"
+                    onchange="applyFilters()"
+                  >
+                    <option value="">All Categories</option>
+                    <option value="Laptops">Laptops</option>
+                    <option value="Smartphones">Smartphones</option>
+                    <option value="Headphones">Headphones</option>
+                    <option value="Watches">Watches</option>
+                    <option value="Cameras">Cameras</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Price Range</label>
+                  <input
+                    type="range"
+                    class="form-range"
+                    min="0"
+                    max="2500"
+                    step="100"
+                    value="2500"
+                    id="priceRange"
+                    onchange="applyFilters()"
+                  />
+                  <div class="d-flex justify-content-between">
+                    <span>$0</span>
+                    <span id="priceValue">$2500</span>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Sort By</label>
+                  <select
+                    class="form-select"
+                    id="sortBy"
+                    onchange="applyFilters()"
+                  >
+                    <option value="">Default</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="rating">Top Rated</option>
+                  </select>
+                </div>
+                <button
+                  class="btn btn-outline-secondary w-100"
+                  onclick="resetFilters()"
+                >
+                  Reset Filters
+                </button>
+              </div>
+            </div>
+            <div class="col-lg-9">
+              <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Loading products...</p>
+              </div>
+              <div class="row" id="productsContainer"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="comparisonView" class="hidden"></div>
+    </div>
+
+    <div id="cartPage" class="page hidden">
+      <div class="container mt-4">
+        <h2 class="mb-4"><i class="fas fa-shopping-cart"></i> Shopping Cart</h2>
+        <div class="row">
+          <div class="col-lg-8">
+            <div id="cartItems"></div>
+          </div>
+          <div class="col-lg-4">
+            <div class="cart-summary">
+              <h4>Order Summary</h4>
+              <hr />
+              <div class="d-flex justify-content-between mb-2">
+                <span>Subtotal:</span>
+                <span id="subtotal">$0</span>
+              </div>
+              <div class="d-flex justify-content-between mb-2">
+                <span>Shipping:</span>
+                <span id="shipping">$0</span>
+              </div>
+              <div class="d-flex justify-content-between mb-2">
+                <span>Tax (10%):</span>
+                <span id="tax">$0</span>
+              </div>
+              <hr />
+              <div class="d-flex justify-content-between mb-3">
+                <strong>Total:</strong>
+                <strong id="total">$0</strong>
+              </div>
+              <button class="btn btn-primary w-100 mb-2" onclick="checkout()">
+                <i class="fas fa-lock"></i> Checkout
+              </button>
+              <button
+                class="btn btn-outline-secondary w-100"
+                onclick="showPage('products')"
+              >
+                Continue Shopping
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="wishlistPage" class="page hidden">
+      <div class="container mt-4">
+        <h2 class="mb-4"><i class="fas fa-heart"></i> My Wishlist</h2>
+        <div class="row" id="wishlistItems"></div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="quickViewModal" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Product Details</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="quick-view-img" id="modalImage"></div>
+              </div>
+              <div class="col-md-6">
+                <h3 id="modalProductTitle"></h3>
+                <div class="product-rating mb-3" id="modalRating"></div>
+                <h4 class="text-primary mb-3" id="modalPrice"></h4>
+                <p id="modalDescription"></p>
+                <div class="mb-3">
+                  <label class="form-label">Quantity:</label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    value="1"
+                    min="1"
+                    id="modalQuantity"
+                    style="width: 100px"
+                  />
+                </div>
+                <button
+                  class="btn btn-primary btn-lg w-100"
+                  onclick="addToCartFromModal()"
+                >
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="compare-bar" id="compareBar">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <strong>Compare Products:</strong>
+            <span id="compareList"></span>
+          </div>
+          <div>
+            <button
+              class="btn btn-light btn-sm me-2"
+              onclick="showComparison()"
+            >
+              Compare
+            </button>
+            <button
+              class="btn btn-outline-light btn-sm"
+              onclick="clearComparison()"
+            >
+              Clear
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      let users = [];
+      let currentUser = null;
+      let cart = [];
+      let wishlist = [];
+      let compareList = [];
+
+      const products = [
+        {
+          id: 1,
+          name: 'MacBook Pro 16"',
+          category: "Laptops",
+          price: 1999,
+          oldPrice: 2299,
+          rating: 5,
+          description: "Powerful laptop with M2 chip and stunning display",
+          icon: '<i class="fas fa-laptop" style="font-size: 5rem; color: white;"></i>',
+        },
+        {
+          id: 2,
+          name: "iPhone 15 Pro",
+          category: "Smartphones",
+          price: 999,
+          oldPrice: 1099,
+          rating: 5,
+          description: "Latest iPhone with titanium design and A17 chip",
+          icon: '<i class="fas fa-mobile-alt" style="font-size: 5rem; color: white;"></i>',
+        },
+        {
+          id: 3,
+          name: "Sony WH-1000XM5",
+          category: "Headphones",
+          price: 399,
+          oldPrice: 449,
+          rating: 4,
+          description: "Industry-leading noise cancellation headphones",
+          icon: '<i class="fas fa-headphones" style="font-size: 5rem; color: white;"></i>',
+        },
+        {
+          id: 4,
+          name: "Apple Watch Ultra",
+          category: "Watches",
+          price: 799,
+          oldPrice: 899,
+          rating: 5,
+          description: "Rugged smartwatch for adventure enthusiasts",
+          icon: '<i class="fas fa-clock" style="font-size: 5rem; color: white;"></i>',
+        },
+        {
+          id: 5,
+          name: "Dell XPS 15",
+          category: "Laptops",
+          price: 1499,
+          oldPrice: 1699,
+          rating: 4,
+          description: "Premium laptop with InfinityEdge display",
+          icon: '<i class="fas fa-laptop" style="font-size: 5rem; color: white;"></i>',
+        },
+        {
+          id: 6,
+          name: "Samsung Galaxy S24",
+          category: "Smartphones",
+          price: 899,
+          oldPrice: 999,
+          rating: 4,
+          description: "Flagship Android phone with AI features",
+          icon: '<i class="fas fa-mobile-alt" style="font-size: 5rem; color: white;"></i>',
+        },
+        {
+          id: 7,
+          name: "Bose QuietComfort",
+          category: "Headphones",
+          price: 349,
+          oldPrice: 399,
+          rating: 4,
+          description: "Comfortable headphones with excellent sound",
+          icon: '<i class="fas fa-headphones" style="font-size: 5rem; color: white;"></i>',
+        },
+        {
+          id: 8,
+          name: "Canon EOS R6",
+          category: "Cameras",
+          price: 1899,
+          oldPrice: 2099,
+          rating: 5,
+          description: "Professional mirrorless camera for enthusiasts",
+          icon: '<i class="fas fa-camera" style="font-size: 5rem; color: white;"></i>',
+        },
+        {
+          id: 9,
+          name: "iPad Air",
+          category: "Laptops",
+          price: 599,
+          oldPrice: 699,
+          rating: 4,
+          description: "Versatile tablet with M1 chip",
+          icon: '<i class="fas fa-tablet-alt" style="font-size: 5rem; color: white;"></i>',
+        },
+        {
+          id: 10,
+          name: "AirPods Pro",
+          category: "Headphones",
+          price: 249,
+          oldPrice: 279,
+          rating: 5,
+          description: "Premium wireless earbuds with ANC",
+          icon: '<i class="fas fa-headphones" style="font-size: 5rem; color: white;"></i>',
+        },
+        {
+          id: 11,
+          name: "Garmin Fenix 7",
+          category: "Watches",
+          price: 699,
+          oldPrice: 799,
+          rating: 5,
+          description: "Advanced GPS smartwatch for athletes",
+          icon: '<i class="fas fa-clock" style="font-size: 5rem; color: white;"></i>',
+        },
+        {
+          id: 12,
+          name: "Sony A7 IV",
+          category: "Cameras",
+          price: 2499,
+          oldPrice: 2699,
+          rating: 5,
+          description: "Versatile full-frame mirrorless camera",
+          icon: '<i class="fas fa-camera" style="font-size: 5rem; color: white;"></i>',
+        },
+      ];
+
+      let filteredProducts = [...products];
+
+      document.addEventListener("DOMContentLoaded", () => {
+        updateAuthUI();
+        updateCartCount();
+        updateWishlistCount();
+        loadFeaturedProducts();
+      });
+
+      function showPage(pageName) {
+        document
+          .querySelectorAll(".page")
+          .forEach((page) => page.classList.add("hidden"));
+        document.getElementById(pageName + "Page").classList.remove("hidden");
+
+        if (pageName === "products") {
+          document.getElementById("comparisonView").classList.add("hidden");
+          document
+            .getElementById("productsMainView")
+            .classList.remove("hidden");
+          loadProducts();
+        } else if (pageName === "cart") {
+          loadCart();
+        } else if (pageName === "wishlist") {
+          loadWishlist();
+        }
+      }
+
+      function handleRegister(e) {
+        e.preventDefault();
+        const name = document.getElementById("regName").value;
+        const email = document.getElementById("regEmail").value;
+        const password = document.getElementById("regPassword").value;
+        const confirmPassword =
+          document.getElementById("regConfirmPassword").value;
+
+        if (password !== confirmPassword) {
+          showNotification("Passwords do not match!", "danger");
+          return;
+        }
+        if (users.find((u) => u.email === email)) {
+          showNotification("Email already registered!", "warning");
+          return;
+        }
+        users.push({ name, email, password });
+        showNotification("Registration successful! Please login.", "success");
+        showPage("login");
+      }
+
+      function handleLogin(e) {
+        e.preventDefault();
+        const email = document.getElementById("loginEmail").value;
+        const password = document.getElementById("loginPassword").value;
+        const user = users.find(
+          (u) => u.email === email && u.password === password
+        );
+        if (user) {
+          currentUser = { name: user.name, email: user.email };
+          updateAuthUI();
+          showNotification(`Welcome back, ${user.name}!`, "success");
+          showPage("home");
+        } else {
+          showNotification("Invalid email or password!", "danger");
+        }
+      }
+
+      function logout() {
+        currentUser = null;
+        cart = [];
+        wishlist = [];
+        updateAuthUI();
+        updateCartCount();
+        updateWishlistCount();
+        updateCompareBar();
+        showNotification("Logged out successfully!", "success");
+        showPage("home");
+      }
+
+      function updateAuthUI() {
+        if (currentUser) {
+          document.getElementById("authNav").classList.add("hidden");
+          document.getElementById("userNav").classList.remove("hidden");
+          document.getElementById("userName").textContent = currentUser.name;
+        } else {
+          document.getElementById("authNav").classList.remove("hidden");
+          document.getElementById("userNav").classList.add("hidden");
+        }
+      }
+
+      function loadFeaturedProducts() {
+        const container = document.getElementById("featuredProducts");
+        const featured = products.slice(0, 4);
+        container.innerHTML = featured
+          .map((product) => {
+            const isInWishlist = wishlist.some(
+              (item) => item.id === product.id
+            );
+            return `
+            <div class="col-md-6 col-lg-4">
+              <div class="product-card position-relative">
+                <button class="btn-wishlist ${
+                  isInWishlist ? "active" : ""
+                }" onclick="toggleWishlist(${product.id})">
+                  <i class="fas fa-heart"></i>
+                </button>
+                <div class="product-img color-${product.id}">${
+              product.icon
+            }</div>
+                <div class="product-body">
+                  <div class="product-title">${product.name}</div>
+                  <div class="product-rating">${"★".repeat(
+                    product.rating
+                  )}${"☆".repeat(5 - product.rating)}</div>
+                  <div class="product-price">${
+                    product.price
+                  } <span class="old-price">${product.oldPrice}</span></div>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-primary flex-grow-1" onclick="addToCart(${
+                      product.id
+                    })">
+                      <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                    <button class="btn btn-outline-primary" onclick="quickView(${
+                      product.id
+                    })" data-bs-toggle="modal" data-bs-target="#quickViewModal">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+          })
+          .join("");
+      }
+
+      function loadProducts() {
+        const container = document.getElementById("productsContainer");
+        const loading = document.getElementById("loading");
+        loading.style.display = "block";
+        container.innerHTML = "";
+        setTimeout(() => {
+          container.innerHTML = filteredProducts
+            .map((p) => createProductCard(p))
+            .join("");
+          loading.style.display = "none";
+          updateCompareCheckboxes();
+        }, 300);
+      }
+
+      function createProductCard(product) {
+        const isInWishlist = wishlist.some((item) => item.id === product.id);
+        const isInCompare = compareList.includes(product.id);
+        return `
+          <div class="col-md-6 col-lg-4">
+            <div class="product-card position-relative">
+              <button class="btn-wishlist ${
+                isInWishlist ? "active" : ""
+              }" onclick="toggleWishlist(${product.id})">
+                <i class="fas fa-heart"></i>
+              </button>
+              <div class="product-img color-${product.id}">${product.icon}</div>
+              <div class="product-body">
+                <div class="product-title">${product.name}</div>
+                <div class="product-rating">${"★".repeat(
+                  product.rating
+                )}${"☆".repeat(5 - product.rating)}</div>
+                <div class="product-price">${
+                  product.price
+                } <span class="old-price">${product.oldPrice}</span></div>
+                <div class="d-flex gap-2">
+                  <button class="btn btn-primary flex-grow-1" onclick="addToCart(${
+                    product.id
+                  })">
+                    <i class="fas fa-cart-plus"></i> Add
+                  </button>
+                  <button class="btn btn-outline-primary" onclick="quickView(${
+                    product.id
+                  })" data-bs-toggle="modal" data-bs-target="#quickViewModal">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                </div>
+                <div class="mt-2">
+                  <input type="checkbox" ${
+                    isInCompare ? "checked" : ""
+                  } onchange="toggleCompare(${product.id})" id="compare${
+          product.id
+        }">
+                  <label class="ms-1" for="compare${product.id}">Compare</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function updateCompareCheckboxes() {
+        compareList.forEach((id) => {
+          const checkbox = document.getElementById(`compare${id}`);
+          if (checkbox) checkbox.checked = true;
+        });
+      }
+
+      function addToCart(productId) {
+        if (!currentUser) {
+          showNotification("Please login to add items to cart!", "warning");
+          showPage("login");
+          return;
+        }
+        const product = products.find((p) => p.id === productId);
+        const existingItem = cart.find((item) => item.id === productId);
+        if (existingItem) {
+          existingItem.quantity += 1;
+        } else {
+          cart.push({ ...product, quantity: 1 });
+        }
+        updateCartCount();
+        showNotification(`${product.name} added to cart!`, "success");
+      }
+
+      function addToCartFromModal() {
+        const productId = parseInt(
+          document.getElementById("modalProductTitle").dataset.productId
+        );
+        const quantity = parseInt(
+          document.getElementById("modalQuantity").value
+        );
+        if (!currentUser) {
+          showNotification("Please login to add items to cart!", "warning");
+          showPage("login");
+          return;
+        }
+        const product = products.find((p) => p.id === productId);
+        const existingItem = cart.find((item) => item.id === productId);
+        if (existingItem) {
+          existingItem.quantity += quantity;
+        } else {
+          cart.push({ ...product, quantity });
+        }
+        updateCartCount();
+        showNotification(
+          `${product.name} (x${quantity}) added to cart!`,
+          "success"
+        );
+        bootstrap.Modal.getInstance(
+          document.getElementById("quickViewModal")
+        ).hide();
+      }
+
+      function removeFromCart(productId) {
+        cart = cart.filter((item) => item.id !== productId);
+        updateCartCount();
+        loadCart();
+        showNotification("Item removed from cart", "info");
+      }
+
+      function updateQuantity(productId, change) {
+        const item = cart.find((item) => item.id === productId);
+        if (item) {
+          item.quantity += change;
+          if (item.quantity < 1) item.quantity = 1;
+          loadCart();
+          updateCartCount();
+        }
+      }
+
+      function loadCart() {
+        const container = document.getElementById("cartItems");
+        if (cart.length === 0) {
+          container.innerHTML = `
+            <div class="text-center py-5">
+              <i class="fas fa-shopping-cart fa-4x text-muted mb-3"></i>
+              <h4>Your cart is empty</h4>
+              <button class="btn btn-primary mt-3" onclick="showPage('products')">Start Shopping</button>
+            </div>
+          `;
+          updateCartSummary(0, 0, 0, 0);
+          return;
+        }
+        container.innerHTML = cart
+          .map(
+            (item) => `
+          <div class="cart-item">
+            <div class="row align-items-center">
+              <div class="col-md-2 text-center">${item.icon}</div>
+              <div class="col-md-4">
+                <h5>${item.name}</h5>
+                <p class="text-muted mb-0">${item.category}</p>
+              </div>
+              <div class="col-md-2">
+                <div class="input-group">
+                  <button class="btn btn-outline-secondary" onclick="updateQuantity(${
+                    item.id
+                  }, -1)">-</button>
+                  <input type="text" class="form-control text-center" value="${
+                    item.quantity
+                  }" readonly>
+                  <button class="btn btn-outline-secondary" onclick="updateQuantity(${
+                    item.id
+                  }, 1)">+</button>
+                </div>
+              </div>
+              <div class="col-md-2">
+                <h5 class="text-primary">${(item.price * item.quantity).toFixed(
+                  2
+                )}</h5>
+              </div>
+              <div class="col-md-2 text-end">
+                <button class="btn btn-danger" onclick="removeFromCart(${
+                  item.id
+                })">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `
+          )
+          .join("");
+        const subtotal = cart.reduce(
+          (sum, item) => sum + item.price * item.quantity,
+          0
+        );
+        const shipping = subtotal > 0 ? 20 : 0;
+        const tax = subtotal * 0.1;
+        const total = subtotal + shipping + tax;
+        updateCartSummary(subtotal, shipping, tax, total);
+      }
+
+      function updateCartSummary(subtotal, shipping, tax, total) {
+        document.getElementById("subtotal").textContent = `${subtotal.toFixed(
+          2
+        )}`;
+        document.getElementById("shipping").textContent =
+          shipping > 0 ? `${shipping.toFixed(2)}` : "Free";
+        document.getElementById("tax").textContent = `${tax.toFixed(2)}`;
+        document.getElementById("total").textContent = `${total.toFixed(2)}`;
+      }
+
+      function updateCartCount() {
+        const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+        document.getElementById("cartCount").textContent = count;
+      }
+
+      function checkout() {
+        if (cart.length === 0) {
+          showNotification("Your cart is empty!", "warning");
+          return;
+        }
+        showNotification(
+          "Order placed successfully! Thank you for shopping with us.",
+          "success"
+        );
+        cart = [];
+        updateCartCount();
+        loadCart();
+      }
+
+      function toggleWishlist(productId) {
+        if (!currentUser) {
+          showNotification("Please login to add items to wishlist!", "warning");
+          showPage("login");
+          return;
+        }
+        const product = products.find((p) => p.id === productId);
+        const index = wishlist.findIndex((item) => item.id === productId);
+        if (index > -1) {
+          wishlist.splice(index, 1);
+          showNotification(`${product.name} removed from wishlist`, "info");
+        } else {
+          wishlist.push(product);
+          showNotification(`${product.name} added to wishlist!`, "success");
+        }
+        updateWishlistCount();
+        if (
+          !document.getElementById("wishlistPage").classList.contains("hidden")
+        ) {
+          loadWishlist();
+        } else if (
+          !document.getElementById("productsPage").classList.contains("hidden")
+        ) {
+          loadProducts();
+        } else if (
+          !document.getElementById("homePage").classList.contains("hidden")
+        ) {
+          loadFeaturedProducts();
+        }
+      }
+
+      function loadWishlist() {
+        const container = document.getElementById("wishlistItems");
+        if (wishlist.length === 0) {
+          container.innerHTML = `
+            <div class="col-12 text-center py-5">
+              <i class="fas fa-heart fa-4x text-muted mb-3"></i>
+              <h4>Your wishlist is empty</h4>
+              <button class="btn btn-primary mt-3" onclick="showPage('products')">Browse Products</button>
+            </div>
+          `;
+          return;
+        }
+        container.innerHTML = wishlist
+          .map(
+            (product) => `
+          <div class="col-md-6 col-lg-3">
+            <div class="product-card position-relative">
+              <button class="btn-wishlist active" onclick="toggleWishlist(${
+                product.id
+              })">
+                <i class="fas fa-heart"></i>
+              </button>
+              <div class="product-img color-${product.id}">${product.icon}</div>
+              <div class="product-body">
+                <div class="product-title">${product.name}</div>
+                <div class="product-rating">${"★".repeat(
+                  product.rating
+                )}${"☆".repeat(5 - product.rating)}</div>
+                <div class="product-price">${product.price}</div>
+                <button class="btn btn-primary w-100" onclick="addToCart(${
+                  product.id
+                })">
+                  <i class="fas fa-cart-plus"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+        `
+          )
+          .join("");
+      }
+
+      function updateWishlistCount() {
+        document.getElementById("wishlistCount").textContent = wishlist.length;
+      }
+
+      function quickView(productId) {
+        const product = products.find((p) => p.id === productId);
+        document.getElementById("modalProductTitle").textContent = product.name;
+        document.getElementById("modalProductTitle").dataset.productId =
+          product.id;
+        document.getElementById("modalImage").innerHTML = product.icon;
+        document.getElementById(
+          "modalImage"
+        ).className = `quick-view-img color-${product.id}`;
+        document.getElementById("modalRating").innerHTML =
+          "★".repeat(product.rating) + "☆".repeat(5 - product.rating);
+        document.getElementById("modalPrice").textContent = `${product.price}`;
+        document.getElementById("modalDescription").textContent =
+          product.description;
+        document.getElementById("modalQuantity").value = 1;
+      }
+
+      function searchProducts() {
+        const query = document
+          .getElementById("searchInput")
+          .value.toLowerCase();
+        const resultsContainer = document.getElementById("searchResults");
+        if (query.length < 2) {
+          resultsContainer.style.display = "none";
+          return;
+        }
+        const results = products.filter(
+          (p) =>
+            p.name.toLowerCase().includes(query) ||
+            p.category.toLowerCase().includes(query)
+        );
+        if (results.length === 0) {
+          resultsContainer.innerHTML =
+            '<div class="search-result-item">No products found</div>';
+        } else {
+          resultsContainer.innerHTML = results
+            .slice(0, 5)
+            .map(
+              (p) => `
+            <div class="search-result-item" onclick="quickView(${p.id}); document.getElementById('searchResults').style.display='none';" data-bs-toggle="modal" data-bs-target="#quickViewModal">
+              <div class="d-flex align-items-center">
+                <div style="font-size: 2rem; margin-right: 1rem;">${p.icon}</div>
+                <div>
+                  <strong>${p.name}</strong>
+                  <div class="text-muted">${p.category} - ${p.price}</div>
+                </div>
+              </div>
+            </div>
+          `
+            )
+            .join("");
+        }
+        resultsContainer.style.display = "block";
+      }
+
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".search-container")) {
+          document.getElementById("searchResults").style.display = "none";
+        }
+      });
+
+      function applyFilters() {
+        const category = document.getElementById("categoryFilter").value;
+        const priceRange = parseInt(
+          document.getElementById("priceRange").value
+        );
+        const sortBy = document.getElementById("sortBy").value;
+        document.getElementById("priceValue").textContent = `${priceRange}`;
+        filteredProducts = products.filter((p) => {
+          const categoryMatch = !category || p.category === category;
+          const priceMatch = p.price <= priceRange;
+          return categoryMatch && priceMatch;
+        });
+        if (sortBy === "price-low") {
+          filteredProducts.sort((a, b) => a.price - b.price);
+        } else if (sortBy === "price-high") {
+          filteredProducts.sort((a, b) => b.price - a.price);
+        } else if (sortBy === "rating") {
+          filteredProducts.sort((a, b) => b.rating - a.rating);
+        }
+        loadProducts();
+      }
+
+      function resetFilters() {
+        document.getElementById("categoryFilter").value = "";
+        document.getElementById("priceRange").value = 2500;
+        document.getElementById("sortBy").value = "";
+        document.getElementById("priceValue").textContent = "$2500";
+        filteredProducts = [...products];
+        loadProducts();
+      }
+
+      function toggleCompare(productId) {
+        const index = compareList.indexOf(productId);
+        if (index > -1) {
+          compareList.splice(index, 1);
+        } else {
+          if (compareList.length >= 3) {
+            showNotification("You can compare maximum 3 products", "warning");
+            document.getElementById(`compare${productId}`).checked = false;
+            return;
+          }
+          compareList.push(productId);
+        }
+        updateCompareBar();
+      }
+
+      function updateCompareBar() {
+        const bar = document.getElementById("compareBar");
+        const list = document.getElementById("compareList");
+        if (compareList.length > 0) {
+          bar.classList.add("active");
+          const names = compareList.map(
+            (id) => products.find((p) => p.id === id).name
+          );
+          list.textContent = names.join(", ");
+        } else {
+          bar.classList.remove("active");
+        }
+      }
+
+      function showComparison() {
+        if (compareList.length < 2) {
+          showNotification("Select at least 2 products to compare", "warning");
+          return;
+        }
+
+        // Hide main products view and show comparison view
+        document.getElementById("productsMainView").classList.add("hidden");
+
+        const compareProducts = compareList.map((id) =>
+          products.find((p) => p.id === id)
+        );
+        let html =
+          '<div class="container mt-4"><h2 class="mb-4">Product Comparison</h2><div class="table-responsive"><table class="table table-bordered bg-white">';
+        html += "<thead><tr><th>Feature</th>";
+        compareProducts.forEach(
+          (p) => (html += `<th class="text-center">${p.name}</th>`)
+        );
+        html += "</tr></thead><tbody>";
+        html += "<tr><td><strong>Image</strong></td>";
+        compareProducts.forEach(
+          (p) =>
+            (html += `<td class="text-center"><div class="product-img color-${p.id}" style="height: 150px; width: 150px; margin: 0 auto; border-radius: 10px;">${p.icon}</div></td>`)
+        );
+        html += "</tr><tr><td><strong>Price</strong></td>";
+        compareProducts.forEach(
+          (p) =>
+            (html += `<td class="text-center text-primary"><h4>${p.price}</h4></td>`)
+        );
+        html += "</tr><tr><td><strong>Rating</strong></td>";
+        compareProducts.forEach(
+          (p) =>
+            (html += `<td class="text-center">${"★".repeat(
+              p.rating
+            )}${"☆".repeat(5 - p.rating)}</td>`)
+        );
+        html += "</tr><tr><td><strong>Category</strong></td>";
+        compareProducts.forEach(
+          (p) => (html += `<td class="text-center">${p.category}</td>`)
+        );
+        html += "</tr></tbody></table></div>";
+        html +=
+          '<button class="btn btn-secondary mb-4" onclick="backToProducts()">Back to Products</button></div>';
+
+        const comparisonView = document.getElementById("comparisonView");
+        comparisonView.innerHTML = html;
+        comparisonView.classList.remove("hidden");
+      }
+
+      function backToProducts() {
+        document.getElementById("comparisonView").classList.add("hidden");
+        document.getElementById("productsMainView").classList.remove("hidden");
+      }
+
+      function clearComparison() {
+        compareList = [];
+        document
+          .querySelectorAll('[id^="compare"]')
+          .forEach((cb) => (cb.checked = false));
+        updateCompareBar();
+        showNotification("Comparison cleared", "info");
+      }
+
+      function showNotification(message, type) {
+        const notification = document.createElement("div");
+        notification.className = `toast-notification alert alert-${type}`;
+        notification.innerHTML = `
+          <i class="fas fa-${
+            type === "success"
+              ? "check-circle"
+              : type === "warning"
+              ? "exclamation-triangle"
+              : type === "danger"
+              ? "times-circle"
+              : "info-circle"
+          }"></i>
+          ${message}
+        `;
+        document.body.appendChild(notification);
+        setTimeout(() => notification.remove(), 3000);
+      }
+    </script>
+  </body>
+</html>
